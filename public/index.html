@@ -1,0 +1,98 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>QR Data — Create Contact</title>
+  <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"> -->
+  <!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h2 style="margin:0">QR Data <span class="badge badge-muted">Create</span></h2>
+      <div>
+        <a href="/data" class="btn btn-outline-secondary">View Records</a>
+      </div>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+      <div class="card-body">
+        <form id="contactForm" novalidate>
+          <div id="alertPlaceholder"></div>
+
+          <div class="row g-2">
+            <div class="col-md-6">
+              <label class="form-label small">Name *</label>
+              <input name="name" class="form-control form-control-lg" required placeholder="Full name (e.g. Rahul Kumar)"/>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small">Phone *</label>
+              <input name="phone" class="form-control form-control-lg" required placeholder="+91 98765 43210"/>
+            </div>
+          </div>
+
+          <div class="row g-2 mt-2">
+            <div class="col-md-6">
+              <label class="form-label small">Email</label>
+              <input name="email" class="form-control" placeholder="name@example.com"/>
+            </div>
+            <div class="col-md-6 d-flex align-items-end">
+              <button type="button" id="detectLocation" class="btn btn-outline-primary w-100">Use my current location</button>
+            </div>
+          </div>
+
+          <hr/>
+
+          <div class="mb-2">
+            <label class="form-label small">Street</label>
+            <input name="street" class="form-control" placeholder="House no., building, road"/>
+          </div>
+
+          <div class="row g-2">
+            <div class="col-md-4">
+              <label class="form-label small">City</label>
+              <input name="city" class="form-control" />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label small">State</label>
+              <input name="state" class="form-control" />
+            </div>
+            <div class="col-md-4">
+              <label class="form-label small">ZIP</label>
+              <input name="zip" class="form-control" />
+            </div>
+          </div>
+
+          <div class="row g-2 mt-2">
+            <div class="col-md-6">
+              <label class="form-label small">Country</label>
+              <input name="country" class="form-control" value="India"/>
+            </div>
+            <div class="col-md-6 d-flex align-items-end">
+              <button class="btn btn-primary w-100" type="submit">Create QR & Save</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="resultCard" class="card shadow-sm" style="display:none">
+      <div class="card-body d-flex flex-column align-items-center">
+        <h5 class="mb-2">Contact created</h5>
+        <img id="qrImg" alt="QR" style="max-width:220px;border-radius:12px;box-shadow:0 8px 24px rgba(12,18,40,0.08)"/>
+        <p class="mt-3"><a id="vcfLink" target="_blank"></a></p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+  <!-- Bootstrap Bundle JS (includes Popper) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="/app.js"></script>
+</body>
+</html>
